@@ -2,7 +2,7 @@ LandauSystem B3 (sunrise (banana with 3 edges)): 4 equations in (α₁, α₂, y
 
 Y ∖ Sing(Y), dimension 0
 finitely many points, so the system is solved directly; each is a component
-4 routing points (19 s), connectivity 0 s
+4 routing points (17 s), connectivity 0 s
 
 4 smoothly connected components, Euler characteristic 4 in all
 

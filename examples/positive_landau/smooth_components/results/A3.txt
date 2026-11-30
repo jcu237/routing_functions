@@ -2,7 +2,7 @@ LandauSystem A3 (one-loop triangle, p₁ and p₂ on one vertex): 4 equations in
 
 Y ∖ Sing(Y), dimension 1
 f = -1 + 2*α₂
-8 routing points (33 s), connectivity 0 s
+8 routing points (32 s), connectivity 0 s
 
 8 smoothly connected components, Euler characteristic 8 in all
 

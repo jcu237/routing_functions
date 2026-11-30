@@ -1,0 +1,8 @@
+# Factors of the routing numerator of smooth.jl for the diagram debox, written by
+# exact_factors.m2 from ../results/debox.txt. On Y their real zeros lie in the singular locus.
+#   diagram | name
+#   factor | piece number | cut or squares | polynomial | the elements of the piece's ideal it is made of
+diagram | debox
+factor | 1 | squares | t^2+M^2-2*t-2*M+2 | M-1 ; t-1
+factor | 2 | cut | 2*α_2*M-4*α_2-8*α_3+M-5 | 2*α_2*M-4*α_2-8*α_3+M-5
+done

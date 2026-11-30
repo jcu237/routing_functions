@@ -2,7 +2,7 @@ LandauSystem pltrb (planar triangle-box): 7 equations in (α₁, α₂, α₃, �
 
 Y ∖ Sing(Y), dimension 1
 f = 1
-6 routing points (45 s), connectivity 0 s
+6 routing points (38 s), connectivity 0 s
 
 6 smoothly connected components, Euler characteristic 6 in all
 

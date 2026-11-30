@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# The smoothly connected components of Y ∖ Sing(Y) for every diagram: smooth.jl, with the
-# singular locus in ../results/<name>.txt. For a diagram that has none yet (env and pentb),
+# The smoothly connected components of Y ∖ Sing(Y) for every diagram: exact_factors.m2, then
+# smooth.jl, with the singular locus in ../results/<name>.txt. For a diagram that has none yet (env and pentb),
 # ../<name>.m2 computes it first, with its own time limit; those diagrams run in the
 # background, Macaulay2 then Julia, while the others go through Julia one after another.
 #
@@ -103,6 +103,11 @@ run_m2() {
 run_julia() {
     local name=$1 start=$SECONDS status label
     label=$(printf '%-8s' "$name")
+    # the factors of f that remove the singular locus and nothing else (factors/<name>.txt)
+    if ! run_step "$M2_LIMIT" "$LOGS/$name.factors.log" M2 --script "$DIR/exact_factors.m2" "$name"; then
+        say "${label}exact_factors.m2 FAILED or timed out, so no components (see logs/$name.factors.log)"
+        return
+    fi
     local options=()
     (( MONODROMY_SECONDS > 0 )) && options+=("--monodromy-timeout=$MONODROMY_SECONDS")
     # unset: with them HomotopyContinuation can segfault

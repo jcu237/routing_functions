@@ -2,7 +2,7 @@ LandauSystem B2 (bubble (banana with 2 edges)): 3 equations in (α₁, y, s), ex
 
 Y ∖ Sing(Y), dimension 0
 finitely many points, so the system is solved directly; each is a component
-1 routing points (18 s), connectivity 0 s
+1 routing points (15 s), connectivity 0 s
 
 1 smoothly connected component, Euler characteristic 1 in all
 

@@ -4,7 +4,12 @@
 #
 # The same Y and singular locus as ../positive.jl (read from ../results/<name>.txt, written
 # by ../<name>.m2), but nothing about positivity: the routing numerator f is only the
-# product of the factors that remove the singular pieces of Y, without α₁⋯α_{E-1}·M.
+# product of factors that remove the singular pieces of Y, without α₁⋯α_{E-1}·M.
+# The factors are not the cuts of ../results/<name>.txt, which can also vanish at smooth
+# points of Y and so split its components, but those of factors/<name>.txt, written by
+# exact_factors.m2, whose real zeros on Y lie in the singular locus:
+#
+#   M2 --script examples/positive_landau/smooth_components/exact_factors.m2 A3
 # Only stratum 1 (Y itself) is routed. An irreducible component of Y that lies entirely in
 # the singular locus is removed by f, and the report says so; its own smooth components
 # are not computed.
@@ -23,20 +28,49 @@ include(joinpath(@__DIR__, "..", "positive.jl"))
 
 const SMOOTH_RESULTS_DIR = joinpath(@__DIR__, "results")
 
+const FACTORS_DIR = joinpath(@__DIR__, "factors")
+
 """
     smooth_numerator(L, stratum) -> f
 
-The product of the factors of the singular pieces of `stratum`, each once (up to a
-constant), every piece included. `1` if there are none.
+The product of the factors in factors/<name>.txt (one per singular piece of `stratum`,
+each once up to a constant), `1` if there are none. Their real zeros on `Y` lie in the
+singular locus, so `Y ∖ V(f) = Y ∖ Sing(Y)`.
 """
 function smooth_numerator(L::LandauSystem, stratum::Stratum)
+    file = joinpath(FACTORS_DIR, "$(L.name).txt")
+    isfile(file) || error("$file not found. Run Macaulay2 first:\n" *
+                          "    M2 --script examples/positive_landau/smooth_components/exact_factors.m2 $(L.name)")
+    env = Dict{Symbol,Expression}(Symbol(n) => Expression(v) for (n, v) in zip(m2_names(L), m2_vars(L)))
+    exact = Dict{Int,Expression}()
+    done = false
+    for line in eachline(file)
+        (isempty(strip(line)) || startswith(line, "#")) && continue
+        fields = strip.(split(line, " | "))
+        if fields[1] == "diagram"
+            fields[2] == string(L.name) || error("$file is not for the diagram $(L.name)")
+        elseif fields[1] == "factor"
+            exact[parse(Int, fields[2])] = m2_polynomial(fields[4], env)
+        elseif fields[1] == "done"
+            done = true
+        else
+            error("$file: cannot read the line\n    $line")
+        end
+    end
+    done || error("$file is incomplete: exact_factors.m2 did not finish")
+    numbers = [piece.number for piece in stratum.pieces]
+    sort(collect(keys(exact))) == sort(numbers) ||
+        error("$file has factors for the pieces $(sort(collect(keys(exact)))), but ../results/$(L.name).txt " *
+              "has the pieces $numbers. Run exact_factors.m2 again.")
+
     factors = Expression[]
     x1, x2 = randn(length(L.vars)), randn(length(L.vars))
     value(h, x) = Float64(real(evaluate(h, L.vars => x)))
     proportional(h, q) = abs(value(h, x1) * value(q, x2) - value(h, x2) * value(q, x1)) <
                          1e-10 * (abs(value(h, x1) * value(q, x2)) + abs(value(h, x2) * value(q, x1)))
-    for piece in stratum.pieces
-        any(q -> proportional(piece.factor, q), factors) || push!(factors, piece.factor)
+    for n in numbers
+        h = exact[n]
+        any(q -> proportional(h, q), factors) || push!(factors, h)
     end
     return isempty(factors) ? Expression(1) : prod(factors)
 end
@@ -156,7 +190,8 @@ function smooth_components(name::Symbol; seed::Integer = 1, nstarts::Integer = 2
                          points, [Component([q], [0]) for q in points], true, [t, 0.0])
     else
         f = smooth_numerator(L, stratum)
-        cache = RoutingCache(RoutingFunction(f, L.vars), G)
+        # the expected dimension: the estimate can land on a degenerate component of larger dimension
+        cache = RoutingCache(RoutingFunction(f, L.vars), G; dim = stratum.dim)
         t1 = @elapsed begin
             starts = starting_points(L, cache; nstarts = nstarts, box = box, max_attempts = max_attempts)
             path_keys = (:grad_step_size, :start_step_size, :max_halvings, :tol, :path_options, :verbose)
