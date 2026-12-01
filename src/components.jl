@@ -145,14 +145,19 @@ function component_index(
     components::AbstractVector{Component},
     z::AbstractVector{<:Real};
     tol::Real = 1e-4,
+    variety_tol::Real = 1e-8,
     kwargs...,
 )
     length(z) == cache.n || throw(DimensionMismatch("expected $(cache.n) coordinates"))
     isfinite(tol) && tol > 0 || throw(ArgumentError("tol must be finite and positive"))
+    isfinite(variety_tol) && variety_tol > 0 || throw(ArgumentError("variety_tol must be finite and positive"))
 
     # gradient_flow! overwrites its starting point.
     x = collect(Float64, z)
     all(isfinite, x) || throw(ArgumentError("expected finite coordinates"))
+
+    # check z lies on the variety with tolerance variety_tol
+    all(g -> abs(g) <= variety_tol, first(evaluate_G!(cache, x))) || throw(DomainError(z, "z does not satisfy the defining equations within tolerance $variety_tol"))
 
     # the denominator of r is positive, so sign(f) = sign(r), and a flow stays in
     # the region of its starting sign.
