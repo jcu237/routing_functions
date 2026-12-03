@@ -116,3 +116,22 @@ end
 scatter!(ax, [0.0], [0.0]; color = colorant"#E69F00", markersize = 4* linewidth,
          strokewidth = 0)                    # the removed origin
 CairoMakie.save(joinpath(@__DIR__, "nodal_cubic.png"), fig; px_per_unit = 4)
+
+# the same picture with the routing points on it, by Morse index: filled for the
+# maxima of |r|, open for index 1. C already holds them, grouped by component.
+ink = colorant"#191919"
+markers = Dict(0 => :circle, 1 => :diamond)
+for c in C, (P, i) in zip(c.points, c.indices)
+    scatter!(ax, [P[1]], [P[2]]; marker = markers[i], markersize = 3.5 * linewidth,
+             color = i == 0 ? ink : :white, strokecolor = ink, strokewidth = 3)
+end
+# legend in the empty top-left corner, sized to be read from a projector
+present = sort(unique(reduce(vcat, [c.indices for c in C])))
+Legend(fig[1, 1],
+       [MarkerElement(marker = markers[i], color = i == 0 ? ink : :white, strokecolor = ink,
+                      strokewidth = 4, markersize = 44) for i in present],
+       [i == 0 ? "index 0 (max of |r|)" : "index $i" for i in present];
+       framevisible = false, labelsize = 44, patchsize = (50, 44), rowgap = 12,
+       halign = :left, valign = :top, tellwidth = false, tellheight = false,
+       margin = (10, 10, 10, 10))
+CairoMakie.save(joinpath(@__DIR__, "nodal_cubic_routing_points.png"), fig; px_per_unit = 4)
