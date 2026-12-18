@@ -131,12 +131,12 @@ function _cache_codimension(G::Vector{Expression}, vars::Vector{Variable}, n::In
                             dim::Union{Nothing,Integer})::Int64
     if dim !== nothing
         c = n - dim
-        1 <= c <= min(k, n) || throw(ArgumentError(
+        0 <= c <= min(k, n) || throw(ArgumentError(
             "dim = $dim: the dimension of V(G) must be between $(n - min(k, n)) and " *
             "$(n - 1), since V(G) ⊂ ℝ^$n is cut out by $k equation$(k == 1 ? "" : "s")"))
         return c
     end
-    k == 1 && return 1
+    k == 1 && return (iszero(G[1]) ? 0 : 1)
     c = codimension(G, vars)
     c < k && !_looks_reduced(G, vars, c) && @warn(
         "RoutingCache: the jacobian of G has rank $c at points of V(G), below the $k " *
@@ -175,6 +175,11 @@ function _square_up(G::Vector{Expression}, vars::Vector{Variable}, c::Int64)
 end
 
 function Base.show(io::IO, cache::RoutingCache)
+    if cache.c == 0
+        print(io, "RoutingCache: ", cache.r, " on ℝ^", cache.n)
+        return
+    end
+    
     print(io, "RoutingCache: ", cache.r, " on V(G) ⊂ ℝ^", cache.n,
           " cut out by ", cache.k, " equation", cache.k == 1 ? "" : "s")
     cache.c == cache.k || print(io, " (codimension ", cache.c, ", squared up)")
