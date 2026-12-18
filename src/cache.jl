@@ -167,6 +167,7 @@ end
 # dominates). JH = B JG. B uses the global random stream, like the centre of r.
 function _square_up(G::Vector{Expression}, vars::Vector{Variable}, c::Int64)
     k = length(G)
+    c == 0 && return G, nothing
     c == k && return G, nothing
     Q = Matrix(LA.qr(randn(k, c)).Q)        # k × c, orthonormal columns
     B = transpose(Q) ./ transpose(_row_scales(G, vars))
@@ -179,7 +180,7 @@ function Base.show(io::IO, cache::RoutingCache)
         print(io, "RoutingCache: ", cache.r, " on ℝ^", cache.n)
         return
     end
-    
+
     print(io, "RoutingCache: ", cache.r, " on V(G) ⊂ ℝ^", cache.n,
           " cut out by ", cache.k, " equation", cache.k == 1 ? "" : "s")
     cache.c == cache.k || print(io, " (codimension ", cache.c, ", squared up)")
