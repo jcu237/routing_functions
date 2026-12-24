@@ -9,6 +9,7 @@ LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
 OrdinaryDiffEq = "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed"
 Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
 Reexport = "189a3867-3050-52da-a836-e630ba90ab69"
+Ripserer = "aa79e827-bd0b-42a8-9f10-2b302677a641"
 SciMLBase = "0bca4576-84f4-4d90-8ffe-ffa030f20462"
 
 [compat]
@@ -16,6 +17,7 @@ HomotopyContinuation = "2.10"
 OrdinaryDiffEq = "7.2.0"
 Random = "1"
 Reexport = "1.2.2"
+Ripserer = "0.17.0"
 SciMLBase = "3.39.1"
 julia = "1.10"
 

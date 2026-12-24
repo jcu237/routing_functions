@@ -8,6 +8,8 @@ V(G) ∖ V(f)  =  { x ∈ ℝⁿ : g₁(x) = … = g_k(x) = 0,  f(x) ≠ 0 },
 ```
 
 together with the Euler characteristic of each component, using *routing functions*.
+You can also sample a component and estimate its Betti numbers with
+[Vietoris–Rips persistence](#persistent-homology).
 
 It implements the algorithm of
 > **Smooth Connectivity in Real Algebraic Varieties**
@@ -16,13 +18,23 @@ It implements the algorithm of
 
 See also `HypersurfaceRegions.jl` and `ProjectedHypersurfaces.jl`, which use routing
 functions for the complement of a hypersurface; many ideas from those packages are used
-here. Claude was used to optimize the performance of this package. 
+here. Claude was used to optimize the performance of this package.
 
 ## Installation
 
 ```julia
 using Pkg
-Pkg.add(url = "(https://github.com/jcu237/routing_functions.git)")
+Pkg.add(url = "https://github.com/jcu237/routing_functions.git")
+```
+
+To run the examples and tests from a checkout, run these commands from the
+repository root. The project includes Ripserer. If you installed the package
+in another environment, add Ripserer there with `Pkg.add("Ripserer")` to
+call `ripserer` directly.
+
+```sh
+julia --project=. -e 'using Pkg; Pkg.instantiate()'
+julia --project=. test/runtests.jl
 ```
 
 The package re-exports [HomotopyContinuation.jl](https://www.juliahomotopycontinuation.org),
@@ -56,7 +68,9 @@ Two components, each a circle (Euler characteristic 0).
 **The variety.** `G` is a vector of polynomials (or a single polynomial, or a
 HomotopyContinuation `System`). It must cut out `V(G)` with reduced equations (no repeated
 factors); there may be more equations than the codimension (`RoutingCache(r, G; dim = ...)`
-fixes the dimension, otherwise it is estimated).
+fixes the dimension, otherwise it is estimated). The codimension must be
+positive. Empty systems, all-zero equations and `dim = length(vars)` are
+unsupported. Zero-dimensional varieties are allowed.
 
 **The removed hypersurface.** `RoutingFunction(f, vars)` builds the routing function
 `r = f / gᵈ` with `g = ‖x − c‖² + 1`. The zero set of `f` is removed:
@@ -88,7 +102,7 @@ wherever the jacobian of `G` drops rank, which depends on how `G` is written. Fo
 it vanishes on all of `(x^2 + y^2 - 1)^2 = 0`, a smooth circle. See its docstring for the
 exact criterion.
 
-**The jacobian of `G` must have rank equal to the codimension on `V(G)`.** Where the rank drops on a whole piece of `V(G)`
+**The Jacobian of `G` must have rank equal to the codimension on `V(G) ∖ V(f)`.** Where the rank drops on a whole piece of `V(G)`
 that you want to keep, no choice of `f` helps: rewrite `G` with no repeated factors. The flows warn when they start at a point of `V(G)`
 where the rank drops and `f` does not vanish.
 
@@ -112,6 +126,66 @@ euler_characteristic(C)         # of all of V(G) ∖ V(f)
 The **routing points** are the critical points of `r` on `V(G) ∖ V(f)`. Every component
 contains at least one, a local maximum of `|r|` (index 0). The **index** of a routing
 point is the number of directions in which `|r|` increases.
+
+## Persistent homology
+
+Here is a unit circle with a fixed routing centre. Its expected Betti numbers
+over the field with two elements are `[1, 1]` for one component and one loop.
+
+```julia
+using ConnectedComponents
+using Ripserer: ripserer
+
+@var x y
+r = RoutingFunction(1, [x, y], [0.5, 0.0])
+cache = RoutingCache(r, [x^2 + y^2 - 1])
+C = only(connected_components(cache))
+sample = sample_component(cache, C; spacing = 0.15, random_directions = 0)
+@show sample.status length(sample)
+
+D = ripserer(sample.points; dim_max = 1, modulus = 2, threshold = 0.6, sparse = true)
+result = find_epsilon(D, C; dim = 1, details = true)
+if isnothing(result)
+    @warn "No compatible scale found"
+else
+    @show result.interval result.epsilon result.ambiguous
+    @show betti_numbers(D, result.epsilon)
+end
+```
+
+Three different scales enter the computation.
+
+- `level` defaults to 0.5. It sets the lower bound on |r| as a fraction of
+  the smallest absolute routing value on the component. This cuts off
+  noncompact ends. The sampler traces the cut boundary by default.
+- `spacing` sets the tangent step length. A smaller value generally gives
+  more points. Check `sample.status` for `:stalled` or `:max_points`.
+  For nearby components, use `sample_component(cache, Cs, i; membership_check = :strict)`
+  with the full component list `Cs` to check each new candidate by flow.
+- Ripserer’s `threshold` caps the edge length in the filtration.
+  `betti_numbers(D, ε)` counts active bars at one edge length. Use
+  unfiltered diagrams in order from H₀ for `find_epsilon`.
+
+`find_epsilon` looks for intervals with unchanged active bars compatible
+with connectivity, the Euler characteristic and the Morse inequalities.
+Use the intrinsic dimension of the component. Over mod-2 coefficients,
+if the original component is a manifold without boundary and you know
+its compactness, pass `compact = true` or `false` to infer the top Betti
+number. In that case Ripserer may stop one dimension early. The inferred
+entry appears in `result.betti`. The function `betti_numbers` only reports
+dimensions actually computed.
+
+**These estimates are heuristic.** A completed sample can miss features.
+Inspect `result.candidates` if `result.ambiguous` is true. Repeat at finer
+spacing or different levels and use `comparisons = (D_fine,)` to retain
+only Betti vectors that also occur in another run. Missing routing points
+can affect both the sampled set and the Morse checks.
+
+See the [Stiefel manifold](examples/persistence/stiefel.jl),
+[3-RPR torus](examples/persistence/3RPR.jl) and
+[projective Clebsch cubic](examples/persistence/clebsch.jl) examples.
+Run each script separately, e.g. `julia --project=. examples/persistence/stiefel.jl`.
+Higher-dimensional filtrations can require substantial time and memory.
 
 ## Step by step
 

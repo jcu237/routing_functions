@@ -1,0 +1,12 @@
+# Factors of the routing numerator of smooth.jl for the diagram dbox, written by
+# exact_factors.m2 from ../results/dbox.txt. On Y their real zeros lie in the singular locus.
+#   diagram | name
+#   factor | piece number | cut or squares | polynomial | the elements of the piece's ideal it is made of
+diagram | dbox
+factor | 1 | cut | s | s
+factor | 2 | cut | s | s
+factor | 3 | cut | α_4-α_6-1 | α_4-α_6-1
+factor | 4 | squares | α_5^2+2*α_5*α_6+α_6^2+t^2+M^2+4*α_5+4*α_6-18*t-6*M+94 | α_5+α_6+2 ; M-3 ; t-9
+factor | 5 | cut | α_4+α_6+1 | α_4+α_6+1
+factor | 6 | squares | α_5^2+2*α_5*α_6+α_6^2+s^2+M^2+4*α_5+4*α_6-6*s-2*M+14 | α_5+α_6+2 ; M-1 ; s-3
+done

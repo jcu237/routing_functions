@@ -19,13 +19,14 @@ For `G` as given, the solutions with `x` real and off `V(f)` are the routing poi
 critical points of `r` on `V(G) ∖ V(f)`) and the other real solutions lie on `V(f)`. The
 `μ` are `g^(d+1)` times the Lagrange multipliers of `∇r`.
 
-`routing_system(r, G)` is square only if `G` has as many equations as the codimension
-of `V(G)`. `routing_system(cache)` uses the equations `cache.H` (see
-[`RoutingCache`](@ref)), always square, so it also has real solutions off `V(G)`; the
-routing points are those on `V(G)`.
+With `k` equations in `n` variables, `routing_system(r, G)` has `n + k` equations
+and unknowns. When `k` exceeds the codimension, redundant constraints leave
+the multipliers nonunique. `routing_system(cache)` uses the reduced number
+of equations in `cache.H` (see [`RoutingCache`](@ref)). This can introduce
+solutions off `V(G)`, which the routing point search discards.
 """
 function routing_system(r::RoutingFunction, G)::System
-    G = _as_expressions(G)
+    G = _defining_equations(G)
     # unique names, so the multipliers cannot collide with a user's own variables
     @unique_var μ[1:length(G)]
     eqns = vcat(r.grad_num - transpose(HC.differentiate(G, r.vars)) * μ, G)

@@ -1,0 +1,10 @@
+# Factors of the routing numerator of smooth.jl for the diagram A4, written by
+# exact_factors.m2 from ../results/A4.txt. On Y their real zeros lie in the singular locus.
+#   diagram | name
+#   factor | piece number | cut or squares | polynomial | the elements of the piece's ideal it is made of
+diagram | A4
+factor | 1 | squares | α_1^2+2*α_1*α_3+α_3^2+s^2-4*α_1-4*α_3+4 | α_1+α_3-2 ; s
+factor | 2 | squares | α_2^2-4*α_2*α_3+4*α_3^2+t^2+2*α_2-4*α_3+1 | α_2-2*α_3+1 ; t
+factor | 3 | squares | α_3^2*M^2-4*α_3^2*M+α_1^2-2*α_1*α_3+5*α_3^2-4*α_3*M+8*α_3+4 | α_3*M-2*α_3-2 ; α_1-α_3
+factor | 4 | squares | α_2^2+4*α_3^2-4*α_3*M+M^2-2*α_2+8*α_3-4*M+5 | 2*α_3-M+2 ; α_2-1
+done

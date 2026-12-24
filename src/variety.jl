@@ -217,7 +217,7 @@ jacobian is nonzero: Newton can be drawn to an embedded point, as for `[x^2, x*y
 whose samples all converge to the origin.
 """
 function codimension(G, vars::Vector{Variable}; samples::Integer = 10)::Int64
-    G = _as_expressions(G)
+    G = _defining_equations(G)
     n, k = length(vars), length(G)
     s = _row_scales(G, vars)
     G_sys = HC.InterpretedSystem(System(G ./ s; variables = vars))
@@ -303,7 +303,7 @@ piece off `V(f)`. A rank drop on a thinner set, such as the origin of `x³ - y³
 not reached by random starts and goes unreported.
 """
 function jacobian_rank_locus(G, vars::Vector{Variable}; dim::Union{Nothing,Integer} = nothing)::Expression
-    G = _as_expressions(G)
+    G = _defining_equations(G)
     k, n = length(G), length(vars)
     c = dim !== nothing ? n - dim : (k == 1 ? 1 : codimension(G, vars))
     1 <= c <= min(k, n) || throw(ArgumentError(

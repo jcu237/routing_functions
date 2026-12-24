@@ -85,11 +85,12 @@ function hessian(
     dim::Union{Nothing,Integer} = nothing
     )
 
-    G = _as_expressions(G)
+    G = _defining_equations(G)
     JG, HG = _G_derivatives(G, vars, point)
     ∇φ, Hφ = ambient_gradient_hessian(φ, vars, point)
     c = dim !== nothing ? length(vars) - dim :
         _numerical_rank(LA.svdvals(JG ./ _row_scales(G, vars)))
+    1 <= c <= min(size(JG)...) || throw(ArgumentError("expected positive codimension at a regular point"))
     return first(_projected_hessian(JG, HG, ∇φ, Hφ, c))
 end
 

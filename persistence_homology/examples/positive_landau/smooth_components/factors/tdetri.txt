@@ -1,0 +1,8 @@
+# Factors of the routing numerator of smooth.jl for the diagram tdetri, written by
+# exact_factors.m2 from ../results/tdetri.txt. On Y their real zeros lie in the singular locus.
+#   diagram | name
+#   factor | piece number | cut or squares | polynomial | the elements of the piece's ideal it is made of
+diagram | tdetri
+factor | 1 | squares | 4*α_4^2+M^2-4*α_4-18*M+82 | 2*α_4-1 ; M-9
+factor | 2 | squares | 144*α_1^2-432*α_1*α_2+324*α_2^2-384*α_1*α_3+576*α_2*α_3+256*α_3^2+288*α_1*α_4-432*α_2*α_4-384*α_3*α_4+148*α_4^2-24*α_1*s+36*α_2*s+32*α_3*s-24*α_4*s+s^2-24*α_1*M+36*α_2*M+32*α_3*M-24*α_4*M+2*s*M+M^2-96*α_1+144*α_2+128*α_3-92*α_4+8*s+8*M+17 | 2*α_4+1 ; -12*α_1+18*α_2+16*α_3-12*α_4+s+M+4
+done

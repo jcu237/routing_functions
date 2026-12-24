@@ -7,8 +7,8 @@ two monodromy families, the two gradient fields, and scratch buffers. The `(r, G
 convenience methods build a fresh cache on every call.
 
 `G` (a vector of expressions, an expression, or a `System`) must use only the
-variables of `r`. It may have more equations `k` than the codimension `c` of `X`, but
-its jacobian must have rank `c` on `X` off `V(f)`. `c = n - dim` if `dim` is given,
+variables of `r`. The codimension `c` of `X` must be positive. More than `c` equations
+are allowed, but the Jacobian of `G` must have rank `c` on `X` off `V(f)`. `c = n - dim` if `dim` is given,
 else `1` for one equation and [`codimension`](@ref)`(G, r.vars)` for several.
 
 If `c < k`, homotopy continuation still needs a square system, so the routing system
@@ -66,8 +66,7 @@ function RoutingCache(
 
     reg > 0 || throw(ArgumentError("reg must be positive, got $reg"))
     reg = Float64(reg)
-    G = _as_expressions(G)
-    isempty(G) && throw(ArgumentError("G is empty: give at least one equation"))
+    G = _defining_equations(G)
     vars = r.vars
     n = length(vars)
     k = length(G)

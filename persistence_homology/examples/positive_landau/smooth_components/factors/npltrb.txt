@@ -1,0 +1,8 @@
+# Factors of the routing numerator of smooth.jl for the diagram npltrb, written by
+# exact_factors.m2 from ../results/npltrb.txt. On Y their real zeros lie in the singular locus.
+#   diagram | name
+#   factor | piece number | cut or squares | polynomial | the elements of the piece's ideal it is made of
+diagram | npltrb
+factor | 1 | cut | M-4 | M-4
+factor | 2 | cut | s-M | s-M
+done

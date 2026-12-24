@@ -1,0 +1,307 @@
+LandauSystem dbox (double-box): 8 equations in (α₁, α₂, α₃, α₄, α₅, α₆, y, s, t, M), expected dimension 2
+
+Y ∖ Sing(Y), dimension 2
+f = s*(1 + α₄ + α₆)*(-1 + α₄ - α₆)*(94 - 6*M - 18*t + 4*α₅ + 4*α₆ + 2*α₅*α₆ + M^2 + t^2 + α₅^2 + α₆^2)*(14 - 2*M - 6*s + 4*α₅ + 4*α₆ + 2*α₅*α₆ + M^2 + s^2 + α₅^2 + α₆^2)
+96 routing points (231 s), connectivity 5 s
+
+90 smoothly connected components, Euler characteristic 90 in all
+
+component 1: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [1.23547, 2.94547, 0.289015, -1.23547, 0.289015, 2.94547, 1.0],  s = 4.61834,  t = -1.16865,  M = 1.33524   on component 6 of Y
+
+component 2: χ = 1, 1 routing point, on component 3 of Y
+   index 0:  α = [3.44315, 2.44315, 6.76984, 7.76984, 6.76984, 2.44315, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 3: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [5.32809, 2.90988, 2.90988, 5.32809, 2.90988, 2.90988, 1.0],  s = 1.45273,  t = 6.08929,  M = 3.57885   on component 5 of Y
+
+component 4: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [-1.37036, 1.12814, 0.718509, 1.37036, 0.718509, 1.12814, 1.0],  s = 5.08305,  t = -3.29113,  M = 2.16187   on component 6 of Y
+
+component 5: χ = 1, 1 routing point, on component 3 of Y
+   index 0:  α = [7.72948, 6.72948, 2.19942, 3.19942, 2.19942, 6.72948, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 6: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [5.03454, 1.55645, 1.55645, 5.03454, 1.55645, 1.55645, 1.0],  s = -4.76502,  t = 4.06251,  M = 4.90838   on component 5 of Y
+
+component 7: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [0.672647, -0.235677, 1.69369, -0.672647, 1.69369, -0.235677, 1.0],  s = 5.37173,  t = -7.65268,  M = 3.96728   on component 6 of Y
+
+component 8: χ = 1, 3 routing points, on component 5 of Y
+   index 0:  α = [1.0379, 0.488586, 0.488586, 1.0379, 0.488586, 0.488586, 1.0],  s = 7.76989,  t = 14.9649,  M = 1.18883   on component 5 of Y
+   index 0:  α = [7.08232, 8.98632, 8.98632, 7.08232, 8.98632, 8.98632, 1.0],  s = 3.61381,  t = 14.5929,  M = 2.63121   on component 5 of Y
+   index 1:  α = [1.13325, 0.574274, 0.574274, 1.13325, 0.574274, 0.574274, 1.0],  s = 6.62074,  t = 14.2758,  M = 1.55436   on component 5 of Y
+
+component 9: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [-0.803324, 1.93532, -0.16245, 0.803324, -0.16245, 1.93532, 1.0],  s = 5.12811,  t = -7.76847,  M = 3.47296   on component 6 of Y
+
+component 10: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [2.96289, 0.865786, -1.1137, -2.96289, -1.1137, 0.865786, 1.0],  s = -4.06732,  t = 2.83201,  M = 4.69486   on component 6 of Y
+
+component 11: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [-2.08217, 1.52987, 1.52987, -2.08217, 1.52987, 1.52987, 1.0],  s = 3.88221,  t = 2.04499,  M = 1.43319   on component 5 of Y
+
+component 12: χ = 1, 1 routing point, on component 3 of Y
+   index 0:  α = [0.345383, -0.654617, 7.3371, 8.3371, 7.3371, -0.654617, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 13: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [0.0587161, -1.05872, 1.73932, -2.73932, 1.73932, -1.05872, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 14: χ = 1, 1 routing point, on component 3 of Y
+   index 0:  α = [8.51291, 7.51291, -1.00042, -0.000416185, -1.00042, 7.51291, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 15: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [2.57165, -4.54123, -4.54123, 2.57165, -4.54123, -4.54123, 1.0],  s = 3.2874,  t = 3.07668,  M = 1.13048   on component 5 of Y
+
+component 16: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [-1.37783, 0.377832, 1.82188, -2.82188, 1.82188, 0.377832, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 17: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [-2.15021, 0.6287, -0.962818, 2.15021, -0.962818, 0.6287, 1.0],  s = -1.9859,  t = 0.1879,  M = -0.215287   on component 6 of Y
+
+component 18: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [-2.67892, 1.67892, -0.445447, -0.554553, -0.445447, 1.67892, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 19: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [-0.58962, -0.41038, 1.6973, -2.6973, 1.6973, -0.41038, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 20: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [-1.11374, -0.820763, -0.820763, -1.11374, -0.820763, -0.820763, 1.0],  s = 1.20634,  t = 0.459868,  M = 3.16089   on component 5 of Y
+
+component 21: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [-1.87828, -0.747817, 0.469841, 1.87828, 0.469841, -0.747817, 1.0],  s = -3.19486,  t = 2.85252,  M = 4.33215   on component 6 of Y
+
+component 22: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [-0.751317, -0.202348, 2.8587, 0.751317, 2.8587, -0.202348, 1.0],  s = 4.75291,  t = 3.83578,  M = 0.466226   on component 6 of Y
+
+component 23: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [-1.01628, -0.388529, -0.388529, -1.01628, -0.388529, -0.388529, 1.0],  s = -1.36507,  t = 0.041352,  M = 3.06711   on component 5 of Y
+
+component 24: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [-0.980139, -7.44551, -0.0197155, 0.980139, -0.0197155, -7.44551, 1.0],  s = 3.73209,  t = 31.083,  M = 3.01487   on component 6 of Y
+
+component 25: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [1.47012, -1.01691, -1.01691, 1.47012, -1.01691, -1.01691, 1.0],  s = 0.910287,  t = 0.954524,  M = 0.54301   on component 5 of Y
+
+component 26: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [0.862463, 4.32243, -0.124393, -0.862463, -0.124393, 4.32243, 1.0],  s = 4.47641,  t = 2.91585,  M = 0.771816   on component 6 of Y
+
+component 27: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [0.351162, -1.35116, -3.5483, 2.5483, -3.5483, -1.35116, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 28: χ = 1, 3 routing points, on component 3 of Y
+   index 0:  α = [-0.000152727, -1.00015, -11.7386, -10.7386, -11.7386, -1.00015, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+   index 0:  α = [-3.59519, -4.59519, -11.6732, -10.6732, -11.6732, -4.59519, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+   index 1:  α = [-0.000317048, -1.00032, -11.738, -10.738, -11.738, -1.00032, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 29: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [-1.81096, 0.587739, -1.21347, 1.81096, -1.21347, 0.587739, 1.0],  s = 0.803739,  t = 0.262234,  M = 0.410477   on component 6 of Y
+
+component 30: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [-1.57699, -0.673423, -0.673423, -1.57699, -0.673423, -0.673423, 1.0],  s = -2.24861,  t = 0.343188,  M = 4.03423   on component 5 of Y
+
+component 31: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [-2.39089, 0.748412, 0.748412, -2.39089, 0.748412, 0.748412, 1.0],  s = -1.74791,  t = 0.213964,  M = -0.217505   on component 5 of Y
+
+component 32: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [2.56025, -3.56025, -1.51869, 0.518688, -1.51869, -3.56025, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 33: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [2.14514, -1.11057, -1.11057, 2.14514, -1.11057, -1.11057, 1.0],  s = -0.720992,  t = 0.804442,  M = 0.0220305   on component 5 of Y
+
+component 34: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [0.632742, -0.435047, -0.964558, -0.632742, -0.964558, -0.435047, 1.0],  s = 2.57102,  t = 5.47291,  M = 2.59792   on component 6 of Y
+
+component 35: χ = 1, 1 routing point, on component 3 of Y
+   index 0:  α = [0.000469056, -0.999531, -11.7446, -10.7446, -11.7446, -0.999531, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 36: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [-2.69751, 1.69751, -1.0656, 0.0655984, -1.0656, 1.69751, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 37: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [-2.17093, 0.861713, 0.861713, -2.17093, 0.861713, 0.861713, 1.0],  s = 1.32069,  t = 0.511408,  M = 0.475865   on component 5 of Y
+
+component 38: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [-0.0454019, -0.954598, -3.61683, 2.61683, -3.61683, -0.954598, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 39: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [-2.93027, 1.93027, 0.643359, -1.64336, 0.643359, 1.93027, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 40: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [-2.01756, 1.16904, -4.90057, 2.01756, -4.90057, 1.16904, 1.0],  s = 3.46403,  t = 2.44629,  M = 1.19379   on component 6 of Y
+
+component 41: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [2.65129, -3.65129, -0.962091, -0.0379086, -0.962091, -3.65129, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 42: χ = 1, 3 routing points, on component 3 of Y
+   index 0:  α = [-11.1013, -12.1013, -1.00013, -0.000134149, -1.00013, -12.1013, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+   index 0:  α = [-10.8377, -11.8377, -4.8867, -3.8867, -4.8867, -11.8377, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+   index 1:  α = [-11.1006, -12.1006, -1.00028, -0.000281575, -1.00028, -12.1006, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 43: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [2.24404, 0.840927, -1.44177, -2.24404, -1.44177, 0.840927, 1.0],  s = 0.671367,  t = 4.23615,  M = 3.69299   on component 6 of Y
+
+component 44: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [2.06125, -0.903859, -0.903859, 2.06125, -0.903859, -0.903859, 1.0],  s = -2.18937,  t = 1.19527,  M = -0.228899   on component 5 of Y
+
+component 45: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [1.09235, -6.13647, 0.0951197, -1.09235, 0.0951197, -6.13647, 1.0],  s = 3.66895,  t = 1.67322,  M = 1.05572   on component 6 of Y
+
+component 46: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [-2.93562, 1.93562, 0.352019, -1.35202, 0.352019, 1.93562, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 47: χ = 1, 1 routing point, on component 3 of Y
+   index 0:  α = [0.759886, -0.240114, -1.45377, -0.453769, -1.45377, -0.240114, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 48: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [-1.10379, 0.103785, -4.64704, 3.64704, -4.64704, 0.103785, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 49: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [3.85901, -4.85901, 0.0957148, -1.09571, 0.0957148, -4.85901, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 50: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [-0.536883, -0.393803, -3.69539, 0.536883, -3.69539, -0.393803, 1.0],  s = 3.51091,  t = -3.1207,  M = 0.496147   on component 6 of Y
+
+component 51: χ = 1, 1 routing point, on component 3 of Y
+   index 0:  α = [-11.1073, -12.1073, -0.999585, 0.000415121, -0.999585, -12.1073, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 52: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [-1.40879, -0.936808, 0.322732, 1.40879, 0.322732, -0.936808, 1.0],  s = 0.743077,  t = 4.01627,  M = 3.45594   on component 6 of Y
+
+component 53: χ = 1, 1 routing point, on component 3 of Y
+   index 0:  α = [7.64916, 6.64916, -0.0138953, 0.986105, -0.0138953, 6.64916, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 54: χ = 1, 1 routing point, on component 3 of Y
+   index 0:  α = [-0.000363559, -1.00036, 7.79248, 8.79248, 7.79248, -1.00036, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 55: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [-2.72606, 1.38132, 1.38132, -2.72606, 1.38132, 1.38132, 1.0],  s = 2.07723,  t = 0.55813,  M = 0.658881   on component 5 of Y
+
+component 56: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [0.694602, -5.40463, -0.271776, -0.694602, -0.271776, -5.40463, 1.0],  s = 3.64766,  t = -2.42646,  M = 0.698184   on component 6 of Y
+
+component 57: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [0.361572, -0.537763, -2.26635, -0.361572, -2.26635, -0.537763, 1.0],  s = 3.28676,  t = 16.1698,  M = 3.70491   on component 6 of Y
+
+component 58: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [1.71417, -1.18379, 0.532898, -1.71417, 0.532898, -1.18379, 1.0],  s = 0.927298,  t = 0.298849,  M = 0.461393   on component 6 of Y
+
+component 59: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [-0.70827, -1.06998, -0.324821, 0.70827, -0.324821, -1.06998, 1.0],  s = 2.56611,  t = 5.89379,  M = 2.75429   on component 6 of Y
+
+component 60: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [-9.57231, -17.4913, -17.4913, -9.57231, -17.4913, -17.4913, 1.0],  s = 3.58943,  t = 19.7636,  M = 2.64576   on component 5 of Y
+
+component 61: χ = 1, 1 routing point, on component 3 of Y
+   index 0:  α = [-12.8341, -13.8341, 0.00389061, 1.00389, 0.00389061, -13.8341, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 62: χ = 1, 1 routing point, on component 3 of Y
+   index 0:  α = [8.12353, 7.12353, -0.654468, 0.345532, -0.654468, 7.12353, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 63: χ = 1, 1 routing point, on component 3 of Y
+   index 0:  α = [0.98678, -0.0132199, 6.75799, 7.75799, 6.75799, -0.0132199, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 64: χ = 1, 1 routing point, on component 3 of Y
+   index 0:  α = [0.323865, -0.676135, -12.1394, -11.1394, -12.1394, -0.676135, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 65: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [2.04843, -0.924646, 0.585733, -2.04843, 0.585733, -0.924646, 1.0],  s = -1.90123,  t = 0.203158,  M = -0.175588   on component 6 of Y
+
+component 66: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [-0.859054, -0.140946, -4.82873, 3.82873, -4.82873, -0.140946, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 67: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [-1.68233, 0.682329, 1.83076, -2.83076, 1.83076, 0.682329, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 68: χ = 1, 1 routing point, on component 3 of Y
+   index 0:  α = [1.00424, 0.0042391, -13.2809, -12.2809, -13.2809, 0.0042391, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 69: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [3.93628, -4.93628, -0.139371, -0.860629, -0.139371, -4.93628, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 70: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [-4.92893, 1.45935, 1.45935, -4.92893, 1.45935, 1.45935, 1.0],  s = -5.56739,  t = 4.31133e-6,  M = -1.03558   on component 5 of Y
+
+component 71: χ = 1, 1 routing point, on component 3 of Y
+   index 0:  α = [-11.5645, -12.5645, -0.675817, 0.324183, -0.675817, -12.5645, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 72: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [5.44335, 7.93373, -17.7976, -5.44335, -17.7976, 7.93373, 1.0],  s = 3.79724,  t = 30.1819,  M = 2.47924   on component 6 of Y
+
+component 73: χ = 1, 1 routing point, on component 3 of Y
+   index 0:  α = [-0.450986, -1.45099, -0.240933, 0.759067, -0.240933, -1.45099, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 74: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [2.1565, -2.08682, -2.08682, 2.1565, -2.08682, -2.08682, 1.0],  s = 2.20334,  t = 6.32286e-5,  M = 0.725108   on component 5 of Y
+
+component 75: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [-0.870557, -0.125138, -3.71975, 0.870557, -3.71975, -0.125138, 1.0],  s = 3.47983,  t = 0.43159,  M = 0.926082   on component 6 of Y
+
+component 76: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [-1.75993, 0.806823, 0.806823, -1.75993, 0.806823, 0.806823, 1.0],  s = 3.25695,  t = 1.10943,  M = 1.09115   on component 5 of Y
+
+component 77: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [-0.712883, -0.287117, -1.56543, 0.56543, -1.56543, -0.287117, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 78: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [0.564894, -1.56489, -0.287171, -0.712829, -0.287171, -1.56489, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 79: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [0.292225, -0.634511, -0.634511, 0.292225, -0.634511, -0.634511, 1.0],  s = 3.11969,  t = 12.2599,  M = 3.51058   on component 5 of Y
+
+component 80: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [-3.21264, -14.9736, 3.55426, 3.21264, 3.55426, -14.9736, 1.0],  s = 3.82486,  t = 35.3731,  M = 2.50504   on component 6 of Y
+
+component 81: χ = 1, 1 routing point, on component 3 of Y
+   index 0:  α = [0.256218, -0.743782, -0.518511, 0.481489, -0.518511, -0.743782, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 82: χ = 1, 1 routing point, on component 3 of Y
+   index 0:  α = [0.48151, -0.51849, -0.743805, 0.256195, -0.743805, -0.51849, 1.0],  s = 3.0,  t = 9.0,  M = 3.0   on component 3 of Y
+
+component 83: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [-0.69787, -0.540519, -0.540519, -0.69787, -0.540519, -0.540519, 1.0],  s = 2.05566,  t = 0.100368,  M = 2.07301   on component 5 of Y
+
+component 84: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [-0.407765, -0.554489, -0.554489, -0.407765, -0.554489, -0.554489, 1.0],  s = 3.10475,  t = 1.40454,  M = 0.764985   on component 5 of Y
+
+component 85: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [-0.358847, -0.641153, -0.485723, -0.514277, -0.485723, -0.641153, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 86: χ = 1, 1 routing point, on component 4 of Y
+   index 0:  α = [-0.51428, -0.48572, -0.641158, -0.358842, -0.641158, -0.48572, 1.0],  s = 3.0,  t = 1.0,  M = 1.0   on component 4 of Y
+
+component 87: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [0.902726, -0.393314, -0.393314, 0.902726, -0.393314, -0.393314, 1.0],  s = 0.11146,  t = 5.4949,  M = 1.41353   on component 5 of Y
+
+component 88: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [-0.877986, -0.296775, -0.186611, 0.877986, -0.186611, -0.296775, 1.0],  s = -0.137478,  t = 2.21772,  M = 2.25957   on component 6 of Y
+
+component 89: χ = 1, 1 routing point, on component 6 of Y
+   index 0:  α = [0.871981, -0.220284, -0.262745, -0.871981, -0.262745, -0.220284, 1.0],  s = -0.140535,  t = 2.06345,  M = 2.10081   on component 6 of Y
+
+component 90: χ = 1, 1 routing point, on component 5 of Y
+   index 0:  α = [0.729869, -0.236827, -0.236827, 0.729869, -0.236827, -0.236827, 1.0],  s = 3.88655,  t = 9.55588,  M = 3.33329   on component 5 of Y
+
+the irreducible components of Y:
+   1. dim 3, degree 4: lies in the singular locus (removed); smooth components not computed
+      {-M + t, s, 1 + α₂ + α₃ + α₅ + α₆, α₁ + α₄, -1 - 2*α₃ - 2*α₄ - 2*α₅ + M*α₄, 1 + α₃ + α₅ + 2*α₃*α₅ + α₃^2 - α₄^2 + α₅^2}
+   2. dim 3, degree 6: lies in the singular locus (removed); smooth components not computed
+      {s, α₂ - α₃ - α₅ + α₆, α₁ - α₄, -1 - 2*α₃ - 2*α₄ - 2*α₅ + M*α₄, -2 - M - 4*α₃ - 4*α₄ - 4*α₅ + M*α₃ + M*α₅ + t*α₄, 1 + 2*M + 2*α₃ + 2*α₄ + 2*α₅ - 2*M*α₃ - 2*M*α₅ + t*α₃ + t*α₅ - M^2, 1 + α₃ + α₅ + 2*α₃*α₅ + α₃^2 - α₄^2 + α₅^2}
+   3. dim 2, degree 1: regular
+      {-3 + M, -9 + t, -3 + s, -1 + α₄ - α₅, α₃ - α₅, α₂ - α₆, -1 + α₁ - α₆}
+   4. dim 2, degree 1: regular
+      {-1 + M, -1 + t, -3 + s, 1 + α₄ + α₅, α₃ - α₅, α₂ - α₆, 1 + α₁ + α₆}
+   5. dim 2, degree 9: regular
+      {α₅ - α₆, α₃ - α₆, α₂ - α₆, α₁ - α₄, -1 - 2*α₄ - 4*α₆ + M*α₄ + s*α₆, 8 - 20*M + 5*s + 4*t + 16*α₄ + 32*α₆ - 24*M*α₄ - 32*M*α₆ + 4*M^2*α₄ + 8*M^2*α₆ - s*t + 4*s*α₄ + 4*M^2, 3 - 4*M + t + 6*α₄ + 12*α₆ - 5*M*α₄ - 16*M*α₆ + 4*M^2*α₆ - 2*t*α₄ + M*t*α₄, -4 - 5*α₄ - 12*α₆ + 4*M*α₆ + 4*M*α₆^2 + t*α₄ - 4*α₄*α₆ - 8*α₆^2, 1 + α₆ - 2*α₄*α₆ + M*α₄*α₆ - α₄^2, 4 - 12*M + s + 4*t + 8*α₄ + 16*α₆ - 4*M*α₄ - 24*M*α₆ + 8*M^2*α₆ - s*t - s*α₄ - 4*t*α₄ + s*t*α₄ + 4*M^2, -4 - 4*α₄ - 8*α₆ + t*α₄^2 - 4*α₄*α₆ - α₄^2 - 4*α₆^2, -72*M*s - 96*M*t + 24*M^2*s + 16*M^2*t + 24*s*t - 8*s*t^2 - 10*s^2*t + s^2*t^2 + 40*M*s*t - 8*M^2*s*t + 144*M^2 - 96*M^3 + 16*M^4 + 9*s^2 + 16*t^2}
+   6. dim 2, degree 11: regular
+      {α₃ - α₅, α₂ - α₆, α₁ + α₄, -1 + t - 2*α₅ - 2*α₆ + 2*M*α₅ + 2*M*α₆, 4*M - s - 4*t + s*t, -1 + 2*α₄ - 4*α₆ - M*α₄ + s*α₆, -1 - 2*α₄ - 4*α₅ + M*α₄ + s*α₅, -α₄ - 2*α₅ + 2*α₆ + t*α₄ + 2*α₄*α₆ + 2*α₅*α₄, -1 + t - α₄ + 2*α₆ + 4*M*α₆^2 + t*α₄ + 2*t*α₆ + 4*α₄*α₆ + 4*α₅*α₆ - 4*α₆^2, -1 - α₆ - 2*α₄*α₆ + M*α₄*α₆ + α₄^2, -α₄ + 4*α₆ + t*α₄ + t*α₄^2 + 4*α₄*α₆ + 4*α₅*α₆ - α₄^2, -α₄ - 4*α₅ + 2*t*α₄ + 4*t*α₅ - t^2*α₄ + 4*α₄*α₆ + 12*α₅*α₆ + 8*α₅*α₆^2 + 8*α₅^2*α₆ - 4*t*α₄*α₆ + 4*t*α₅*α₆}
+the singular pieces removed by f:
+   1. dim 3: {-M + t, s, 1 + α₂ + α₃ + α₅ + α₆, α₁ + α₄, -1 - 2*α₃ - 2*α₄ - 2*α₅ + M*α₄, 1 + α₃ + α₅ + 2*α₃*α₅ + α₃^2 - α₄^2 + α₅^2}
+   2. dim 3: {s, α₂ - α₃ - α₅ + α₆, α₁ - α₄, -1 - 2*α₃ - 2*α₄ - 2*α₅ + M*α₄, -2 - M - 4*α₃ - 4*α₄ - 4*α₅ + M*α₃ + M*α₅ + t*α₄, 1 + 2*M + 2*α₃ + 2*α₄ + 2*α₅ - 2*M*α₃ - 2*M*α₅ + t*α₃ + t*α₅ - M^2, 1 + α₃ + α₅ + 2*α₃*α₅ + α₃^2 - α₄^2 + α₅^2}
+   3. dim 1: {-3 + M, -9 + t, -3 + s, α₅ - α₆, -1 + α₄ - α₆, α₃ - α₆, α₂ - α₆, -1 + α₁ - α₆}
+   4. dim 1: {-3 + M, -9 + t, -3 + s, 2 + α₅ + α₆, 1 + α₄ + α₆, 2 + α₃ + α₆, α₂ - α₆, -1 + α₁ - α₆}
+   5. dim 1: {-1 + M, -1 + t, -3 + s, α₅ - α₆, 1 + α₄ + α₆, α₃ - α₆, α₂ - α₆, 1 + α₁ + α₆}
+   6. dim 1: {-1 + M, -1 + t, -3 + s, 2 + α₅ + α₆, -1 + α₄ - α₆, 2 + α₃ + α₆, α₂ - α₆, 1 + α₁ + α₆}
+
+Components are complete only if every routing point was found, and the search for them
+stops heuristically. Each routing point has its Morse index, and χ = ∑ (-1)^index.

@@ -1,0 +1,7 @@
+# Factors of the routing numerator of smooth.jl for the diagram acn, written by
+# exact_factors.m2 from ../results/acn.txt. On Y their real zeros lie in the singular locus.
+#   diagram | name
+#   factor | piece number | cut or squares | polynomial | the elements of the piece's ideal it is made of
+diagram | acn
+factor | 1 | squares | α_4^2*t^2*M^2-4*α_3*α_4*t^2*M-4*α_4^2*t^2*M+2*α_3*α_4*t*M^2-2*α_4^2*t*M^2+4*α_3^2*s^2+8*α_3*α_4*s^2+4*α_4^2*s^2+8*α_3^2*s*t+16*α_3*α_4*s*t+8*α_4^2*s*t+4*α_3*s^2*t+4*α_4*s^2*t+8*α_3^2*t^2+16*α_3*α_4*t^2+8*α_4^2*t^2+4*α_3*s*t^2+4*α_4*s*t^2+s^2*t^2-8*α_3^2*s*M-16*α_3*α_4*s*M-8*α_4^2*s*M-12*α_3^2*t*M-16*α_3*α_4*t*M-4*α_4^2*t*M-4*α_3*s*t*M-4*α_4*s*t*M+5*α_3^2*M^2+6*α_3*α_4*M^2+5*α_4^2*M^2-4*α_4*t*M^2-4*α_3*s^2-4*α_4*s^2-8*α_3*s*t-8*α_4*s*t-2*s^2*t-4*α_3*t^2-4*α_4*t^2-2*s*t^2+20*α_3*s*M+20*α_4*s*M+28*α_3*t*M+28*α_4*t*M+8*s*t*M-20*α_3*M^2-12*α_4*M^2+α_2^2-2*α_2*α_4+α_4^2+s^2+2*s*t+t^2-8*s*M-8*t*M+20*M^2 | 2*α_3*s+2*α_4*s+2*α_3*t+2*α_4*t+s*t-2*α_3*M-2*α_4*M-s-t+4*M ; α_4*t*M-2*α_3*t-2*α_4*t+α_3*M-α_4*M-2*M ; α_2-α_4
+done

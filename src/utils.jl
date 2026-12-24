@@ -38,6 +38,13 @@ _as_expressions(G::AbstractVector) = Expression[Expression(g) for g in G]
 _as_expressions(g::Union{Expression,Variable}) = Expression[Expression(g)]
 _as_expressions(F::System) = Expression[e for e in expressions(F)]
 
+function _defining_equations(G)
+    equations = _as_expressions(G)
+    all(iszero, equations) && throw(ArgumentError(
+        "V(G) must have positive codimension. Provide at least one nonzero equation."))
+    return equations
+end
+
 # user-supplied points, e.g. `starts = [[1, 0], [0, 1]]`, as a Vector{Vector{Float64}}
 _as_points(::Nothing) = nothing
 _as_points(P::AbstractVector{<:AbstractVector{<:Real}}) = [Vector{Float64}(p) for p in P]

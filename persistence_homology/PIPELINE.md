@@ -26,7 +26,7 @@ critical point, gradient flow connects those critical points within a component 
 never between components.
 
 **Standing assumption.** `X` is smooth of dimension `n − c` at every point of `U`:
-`JG` has rank `c` there (`c ≤ k`: `G` is reduced along `X`, e.g. no repeated factors; it
+`JG` has rank `c` there (`1 ≤ c ≤ k`: `G` is reduced along `X`, e.g. no repeated factors; it
 need not generate the ideal of `X`).
 Singular points of `X` must lie in `V(f)`, and finding an `f`
 that puts them there is up to the caller. `jacobian_rank_locus(G, vars)` (for a
@@ -39,7 +39,7 @@ Notation, as in the code:
 |---|---|---|
 | `x ∈ ℝⁿ` | ambient coordinates | `vars`, `n` |
 | `G = (g₁,…,g_k)` | equations of `X` | `G`, `k` |
-| `c` | codimension of `X`, `rank JG` on `X` (`c ≤ k`) | `cache.c` |
+| `c` | codimension of `X`, `rank JG` on `X` (`1 ≤ c ≤ k`) | `cache.c` |
 | `JG` | `k × n` jacobian of `G` | `JG_val`, `jacobian_G!` |
 | `H = B G` | squared-up system, `B` a random `c × k` matrix with orthonormal rows (§1.3); `H = G` if `c = k` | `cache.H`, `cache.B` |
 | `f` | numerator; `V(f)` is removed | `r.f` |
@@ -525,6 +525,33 @@ Functions starting with `_` are internal.
 - `connected_components(cache; …)` — the whole pipeline. Also `(r, G; …)`,
   `(cache, pts; …)` (skip the search), `(cache, pts, A)` and `(pts, indices, A)` (skip
   the paths). Warns about components without an index-0 point.
+
+### `src/sampling.jl`
+
+For a component C set a = level · min |r(p)| over its routing points.
+With complete critical data, compact positive superlevels and no critical
+points below a, ascent of |r| retracts C onto the closed set |r| ≥ a.
+Each point below a flows to the level in a compact slab bounded below by
+its own positive starting value. Points already above or on the level stay fixed.
+
+`sample_component` starts a queue at the routing points. It takes steps
+in the numerical tangent space, projects onto the full defining system,
+and checks a projected midpoint. Steps crossing the cutoff can seed a
+second search along the level set. A spatial grid rejects nearby candidates.
+Routing seeds are retained and boundary points have a separate spacing check.
+Queue exhaustion does not certify coverage or rule out jumps between components.
+
+### `src/persistence.jl`
+
+`betti_numbers` counts intervals with birth ≤ ε < death. `find_epsilon`
+sweeps event times up to the filtration threshold, splitting even at a
+simultaneous birth and death. For Morse counts mᵢ and candidate ranks βᵢ,
+set q₋₁ = 0 and qᵢ = mᵢ − βᵢ − qᵢ₋₁. All qᵢ must be nonnegative and
+the last must vanish. This tests M(t) − P(t) = (1 + t)Q(t).
+The surviving intervals are ranked by upper/lower endpoint ratio.
+An interval starting at zero has infinite ratio and uses its arithmetic
+midpoint. Other intervals use the geometric midpoint. The tests are
+necessary conditions and cannot establish recovery of the component’s homology.
 
 ---
 

@@ -1,0 +1,14 @@
+# Factors of the routing numerator of smooth.jl for the diagram tdebox, written by
+# exact_factors.m2 from ../results/tdebox.txt. On Y their real zeros lie in the singular locus.
+#   diagram | name
+#   factor | piece number | cut or squares | polynomial | the elements of the piece's ideal it is made of
+diagram | tdebox
+factor | 1 | squares | α_2^2+2*α_2*α_3+α_3^2+t^2+M^2-8*t-2*M+17 | t-4 ; M-1 ; α_2+α_3
+factor | 2 | squares | α_5^2+t^2+M^2+2*α_5-8*t-2*M+18 | t-4 ; M-1 ; α_5+1
+factor | 3 | squares | α_1^2+2*α_1*α_4+α_4^2+M^2-4*α_1-4*α_4-18*M+85 | α_1+α_4-2 ; M-9
+factor | 4 | squares | α_3^2-4*α_3*α_4+4*α_4^2+M^2+2*α_3-4*α_4-18*M+82 | α_3-2*α_4+1 ; M-9
+factor | 5 | squares | α_1^2+2*α_1*α_4+α_4^2+M^2+4*α_1+4*α_4-2*M+5 | α_1+α_4+2 ; M-1
+factor | 6 | squares | α_3^2+4*α_3*α_4+4*α_4^2+M^2+2*α_3+4*α_4-2*M+2 | α_3+2*α_4+1 ; M-1
+factor | 7 | squares | α_4^2*M^2-10*α_4^2*M+α_1^2-2*α_1*α_4+26*α_4^2-8*α_4*M+40*α_4+16 | α_4*M-5*α_4-4 ; α_1-α_4
+factor | 8 | squares | α_3^2+16*α_4^2-8*α_4*M+M^2-2*α_3+40*α_4-10*M+26 | 4*α_4-M+5 ; α_3-1
+done
