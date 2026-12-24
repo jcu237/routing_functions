@@ -473,3 +473,5 @@ eulers(C) = sort([c.euler_characteristic for c in C])
         end
     end
 end
+
+include("persistence.jl")
